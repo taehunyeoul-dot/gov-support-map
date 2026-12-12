@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>우리 동네 지원사업</title>
+<!-- 아이콘(12-01): 코발트 블루 달러. 원본 icon.svg, PNG는 홈 화면용(아이폰 180·안드로이드 192/512) -->
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="지원사업">
+<!-- 글꼴: Pretendard(SIL Open Font License 1.1) — jsDelivr 에서 필요한 글자 조각만 받아 온다. 못 받으면 휴대폰 기본 글꼴로 보인다. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- 로그인: 한 화면에 한 가지(들어가기)만 -->
+  <section class="login" id="login" hidden aria-label="로그인">
+    <form id="loginForm" class="login-form" autocomplete="on">
+      <h1 class="login-title">우리 동네<br>지원사업</h1>
+      <p class="login-sub">안내받은 아이디와 비밀번호를 입력해 주세요.</p>
+      <label class="field">
+        <span class="field-name">아이디</span>
+        <input id="loginId" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </label>
+      <label class="field">
+        <span class="field-name">비밀번호</span>
+        <input id="loginPw" name="password" type="password" autocomplete="current-password" required>
+        <span class="field-tip">줄표(-)와 대소문자는 구분하지 않아요.</span>
+      </label>
+      <label class="row-check"><input type="checkbox" id="loginKeep"><span>이 휴대폰에서 로그인 유지</span></label>
+      <p class="login-msg" id="loginMsg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn primary block" id="loginBtn"><span class="spin" hidden></span><span class="btn-label">들어가기</span></button>
+    </form>
+  </section>
+
+  <!-- 상단바: 왼쪽 위 뒤로가기 화살표(상세 → 목록 → 지역 → 전국 지도 순으로 한 단계씩 올라간다) -->
+  <header class="bar" id="bar" hidden>
+    <button type="button" class="icon-btn" id="barBack" aria-label="뒤로" hidden><span data-ic="back"></span></button>
+    <h1 class="bar-title" id="barTitle"></h1>
+  </header>
+
+  <!-- 로그인 없이 열 때(공개용 계정 자동 입장) 데이터를 푸는 1~3초 동안 보이는 글 -->
+  <p class="fatal" id="loading" hidden>지원사업을 불러오는 중이에요…</p>
+
+  <main id="view" hidden>
+    <!-- 수집 점검 알림(12-09): 관리자 표시를 켠 기기에서, 수집이 10일 넘게 멈췄을 때만 보인다 -->
+    <div class="admin-alert" id="adminAlert" hidden role="status"></div>
+    <!-- ① 지역 고르기: 지도만. 시도를 누르면 시군구 지도, 시군구를 누르면 바로 사업 목록으로 간다 -->
+    <section class="screen" id="vRegion" hidden aria-label="지역 선택">
+      <p class="lead-sub" id="mapHint" hidden></p>
+      <div class="map-wrap"><svg id="map" role="group" aria-label="지역 지도"></svg></div>
+      <div class="far-row" id="farRow" hidden></div>
+      <div class="region-all"><button type="button" class="btn ghost block" id="btnGoList"></button></div>
+    </section>
+
+    <!-- ② 사업 목록 -->
+    <section class="screen" id="vList" hidden aria-label="지원사업 목록">
+      <button type="button" class="region-pill" id="btnRegion"><span data-ic="pin"></span><span id="regionName"></span><span data-ic="down"></span></button>
+      <h2 class="lead" id="listLead"></h2>
+      <p class="lead-sub" id="listBreak"></p>
+      <div class="search"><span data-ic="search"></span><input type="search" id="fQuery" placeholder="사업명·내용 검색" aria-label="검색어" enterkeyhint="search"></div>
+      <div class="chip-row">
+        <div class="chips six" id="fField" role="group" aria-label="분야"></div>
+      </div>
+      <div id="list" class="cards"></div>
+    </section>
+
+    <!-- ③ 사업 상세 -->
+    <section class="screen" id="vDetail" hidden aria-label="사업 상세"></section>
+
+    <!-- ④ 내 정보 -->
+    <section class="screen" id="vMe" hidden aria-label="내 정보"></section>
+  </main>
+
+  <!-- 아래쪽 탭바 -->
+  <nav class="tabbar" id="tabbar" hidden aria-label="메뉴">
+    <a href="#region" data-tab="region"><span data-ic="pin"></span><span>지역</span></a>
+    <a href="#list" data-tab="list"><span data-ic="list"></span><span>사업 목록</span></a>
+    <a href="#me" data-tab="me"><span data-ic="user"></span><span>내 정보</span></a>
+  </nav>
+</div>
+
+<script src="geo/sido.js"></script>
+<script src="lock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
